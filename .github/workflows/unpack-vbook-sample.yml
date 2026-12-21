@@ -1,0 +1,23 @@
+name: Prepare VBook reference sample
+on:
+  push:
+    branches:
+      - work/chengguo-vbook-research
+    paths:
+      - research/vbook-samples/allshorts-plugin.zip.b64
+      - .github/workflows/unpack-vbook-sample.yml
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode AllShorts plugin archive
+        run: |
+          base64 --decode research/vbook-samples/allshorts-plugin.zip.b64 > allshorts-plugin.zip
+          unzip -t allshorts-plugin.zip
+          unzip -l allshorts-plugin.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: allshorts-plugin-reference
+          path: allshorts-plugin.zip
+          if-no-files-found: error
