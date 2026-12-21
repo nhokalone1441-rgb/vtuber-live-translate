@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "name": "ChengGuoDJ Hybrid Test 0.4",
+    "author": "Custom",
+    "version": 4,
+    "source": "https://chengguodj.com",
+    "description": "Bản thử nghiệm: sửa luồng danh sách/chi tiết, chuẩn hóa ảnh bìa và hybrid playback.",
+    "locale": "vi_VN",
+    "regexp": "(https?://)?(www\\.)?chengguodj\\.com/(drama|play)/[A-Za-z0-9_-]+(/\\d+)?/?(\\?.*)?",
+    "type": "video",
+    "nsfw": false,
+    "encrypt": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js",
+    "track": "track.js"
+  },
+  "config": {}
+}
