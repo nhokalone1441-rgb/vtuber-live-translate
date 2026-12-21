@@ -1,0 +1,42 @@
+name: Build ChengGuoDJ VBook Test ZIP
+on:
+  push:
+    branches:
+      - work/chengguo-vbook-research
+    paths:
+      - 'vbook/chengguodj-test-0.4/**'
+      - '.github/workflows/build-chengguodj-test.yml'
+  workflow_dispatch:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifest and JavaScript
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('vbook/chengguodj-test-0.4')
+          manifest = json.loads((root / 'plugin.json').read_text())
+          for key, name in manifest['script'].items():
+              p = root / 'src' / name
+              assert p.is_file(), f'missing script: {p}'
+          print('manifest and script paths OK')
+          PY
+          for f in vbook/chengguodj-test-0.4/src/*.js; do node --check "$f"; done
+      - name: Package plugin
+        run: |
+          mkdir -p package
+          cp vbook/chengguodj-test-0.4/plugin.json package/
+          cp -R vbook/chengguodj-test-0.4/src package/
+          cp vbook/chengguodj-test-0.4/README-TEST.txt package/
+          cd package
+          zip -qr ../ChengGuoDJ_VBook_Hybrid_Test_0.4.zip .
+          cd ..
+          unzip -t ChengGuoDJ_VBook_Hybrid_Test_0.4.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChengGuoDJ-VBook-Hybrid-Test-0.4
+          path: ChengGuoDJ_VBook_Hybrid_Test_0.4.zip
+          if-no-files-found: error
+          retention-days: 30
